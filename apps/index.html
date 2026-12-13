@@ -35,50 +35,72 @@
     .hero h1 span { color: #FFEB3B; }
     .hero p { color: #94A3B8; font-size: 15px; }
 
+    /* Cards: 3 columns on desktop, NAVISIGN featured on tablet, 1 column on phone */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      max-width: 900px;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px 80px;
+      padding: 0 20px 80px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 0 24px 80px; }
+      .grid .featured { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1000px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .grid .featured { grid-column: auto; }
     }
 
     .app-card {
+      --accent: #FFEB3B;
+      --accent-rgb: 255,235,59;
+      position: relative;
+      display: flex; flex-direction: column;
+      height: 100%;
       background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(var(--accent-rgb),0.18);
       border-radius: 20px;
       padding: 28px;
-      text-decoration: none;
       color: inherit;
       transition: border-color .2s, transform .2s;
-      display: block;
     }
     .app-card:hover {
-      border-color: rgba(255,235,59,0.3);
+      border-color: rgba(var(--accent-rgb),0.5);
       transform: translateY(-4px);
     }
-    .app-card { position: relative; }
+    .app-card.navisign    { --accent: #2183CA; --accent-rgb: 33,131,202; }
+    .app-card.mediup      { --accent: #8B72FF; --accent-rgb: 139,114,255; }
+    .app-card.timespender { --accent: #FFEB3B; --accent-rgb: 255,235,59; }
+
     .card-link {
       position: absolute; inset: 0; z-index: 1;
       border-radius: 20px; text-decoration: none;
     }
-    .gplay { position: relative; z-index: 2; display: inline-block; margin-top: 16px; }
-    .gplay img { display: block; }
+    .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
     .app-icon {
-      font-size: 40px; margin-bottom: 16px;
+      width: 72px; height: 72px; flex: none;
+      border-radius: 17px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
     .app-card h2 {
-      font-size: 20px; font-weight: 800;
-      color: #FFEB3B; margin-bottom: 6px;
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+      color: var(--accent); margin-bottom: 4px;
     }
     .app-card .tagline {
-      font-size: 13px; color: #64748B;
-      margin-bottom: 14px; font-style: italic;
+      font-size: 13px; color: #64748B; font-style: italic;
     }
     .app-card p {
       font-size: 14px; color: #94A3B8; line-height: 1.6;
     }
+    /* Push the Google Play badge to the bottom so badges line up across cards */
+    .gplay {
+      position: relative; z-index: 2;
+      display: inline-block; align-self: flex-start;
+      margin-top: auto; padding-top: 16px;
+    }
+    .gplay img { display: block; }
     .app-links {
       display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;
     }
@@ -88,7 +110,8 @@
       text-decoration: none; transition: opacity .2s;
     }
     .btn:hover { opacity: 0.8; }
-    .btn-primary { background: #FFEB3B; color: #0F172A; }
+    .btn-primary { background: var(--accent); color: #0F172A; }
+    .mediup .btn-primary, .navisign .btn-primary { color: #fff; }
     .btn-outline {
       background: transparent; color: #94A3B8;
       border: 1px solid rgba(255,255,255,0.15);
@@ -128,18 +151,22 @@
 
 <div class="grid">
 
-  <!-- Time Spender -->
-  <div class="app-card">
-    <a class="card-link" href="timespender/" aria-label="Time Spender"></a>
-    <div class="app-icon">⏱</div>
-    <h2>Time Spender</h2>
-    <div class="tagline">Know where your time goes</div>
-    <p>Track daily activities with one tap. Analyse your time patterns and export PDF reports.</p>
+  <!-- NAVISIGN -->
+  <div class="app-card navisign featured">
+    <a class="card-link" href="navisign/" aria-label="NAVISIGN"></a>
+    <div class="app-head">
+      <img class="app-icon" src="icons/navisign.webp" alt="NAVISIGN icon" width="72" height="72">
+      <div>
+        <h2>NAVISIGN</h2>
+        <div class="tagline">Professional Maritime Reference</div>
+      </div>
+    </div>
+    <p>Signal flags, buoys, maritime messages and Morse code. Complete offline reference for sailors and navigators.</p>
     <div class="app-links">
       <span class="btn btn-primary">Learn more →</span>
       <span class="btn btn-outline">Guide</span>
     </div>
-    <a class="gplay" href="https://play.google.com/store/apps/details?id=com.timespender.time_spender"
+    <a class="gplay" href="https://play.google.com/store/apps/details?id=com.navisign.app"
        target="_blank" rel="noopener">
       <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
            alt="Get it on Google Play" height="52">
@@ -147,16 +174,18 @@
   </div>
 
   <!-- MEDIUP -->
-  <div class="app-card" style="border-color: rgba(108,92,231,0.2);"
-     onmouseover="this.style.borderColor='rgba(108,92,231,0.5)'"
-     onmouseout="this.style.borderColor='rgba(108,92,231,0.2)'">
+  <div class="app-card mediup">
     <a class="card-link" href="mediup/" aria-label="MEDIUP"></a>
-    <div class="app-icon">🎵</div>
-    <h2 style="color:#a89fd8;">MEDIUP</h2>
-    <div class="tagline">Media Scheduler for Android</div>
+    <div class="app-head">
+      <img class="app-icon" src="icons/mediup.webp" alt="MEDIUP icon" width="72" height="72">
+      <div>
+        <h2>MEDIUP</h2>
+        <div class="tagline">Media Scheduler for Android</div>
+      </div>
+    </div>
     <p>Control playback with timers and schedules: stop music at bedtime, wake up to a podcast, track listening history and build playlists.</p>
     <div class="app-links">
-      <span class="btn btn-primary" style="background:#6C5CE7;color:#fff;">Learn more →</span>
+      <span class="btn btn-primary">Learn more →</span>
       <span class="btn btn-outline">Guide</span>
     </div>
     <a class="gplay" href="https://play.google.com/store/apps/details?id=com.huudev.mediup"
@@ -166,18 +195,22 @@
     </a>
   </div>
 
-  <!-- NaviSign -->
-  <div class="app-card">
-    <a class="card-link" href="navisign/" aria-label="NaviSign"></a>
-    <div class="app-icon">⚓</div>
-    <h2>NaviSign</h2>
-    <div class="tagline">Professional Maritime Reference</div>
-    <p>Signal flags, buoys, maritime messages and Morse code. Complete offline reference for sailors and navigators.</p>
+  <!-- TIME SPENDER -->
+  <div class="app-card timespender">
+    <a class="card-link" href="timespender/" aria-label="TIME SPENDER"></a>
+    <div class="app-head">
+      <img class="app-icon" src="icons/timespender.webp" alt="TIME SPENDER icon" width="72" height="72">
+      <div>
+        <h2>TIME SPENDER</h2>
+        <div class="tagline">Know where your time goes</div>
+      </div>
+    </div>
+    <p>Track daily activities with one tap. Analyse your time patterns and export PDF reports.</p>
     <div class="app-links">
       <span class="btn btn-primary">Learn more →</span>
-      <span class="btn btn-outline">🌐 Guide</span>
+      <span class="btn btn-outline">Guide</span>
     </div>
-    <a class="gplay" href="https://play.google.com/store/apps/details?id=com.navisign.app"
+    <a class="gplay" href="https://play.google.com/store/apps/details?id=com.timespender.time_spender"
        target="_blank" rel="noopener">
       <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
            alt="Get it on Google Play" height="52">
