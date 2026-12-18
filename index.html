@@ -40,37 +40,37 @@
     overflow: hidden;
   }
 
+  /* HUU. — new wordmark (brand book 2026-10-25): amber #F2B33D, light dot #F3F0E8 */
+  :root {
+    --huu: #F2B33D;
+    --huu-rgb: 242,179,61;
+    --huu-dim: #c9923a;
+    --dot: #F3F0E8;
+  }
   .center-text {
     position: absolute;
-    top: 50%;
+    top: 42%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-family: 'Bebas Neue', sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-align: center;
-    color: #ffff00;
+    width: min(50vw, 620px);
     animation: pulse 8s ease-in-out infinite;
     user-select: none;
+    pointer-events: none;
   }
+  .huu-logo { display: block; width: 100%; height: auto; overflow: visible; }
 
-  @media (min-width: 768px) {
-    .center-text { font-size: 13vw; }
-  }
   @media (max-width: 767px) {
-    .center-text { font-size: 28vw; }
+    .center-text { width: 78vw; top: 36%; }
   }
 
-  /* HUU: одна пульсация за 8с, затухание до чёрного */
+  /* One glow pulse every 8 s, fading to black */
   @keyframes pulse {
     0%, 100% {
-      text-shadow: 0 0 60px rgba(255,255,0,0.9);
-      color: #ffff00;
+      filter: drop-shadow(0 0 18px rgba(var(--huu-rgb),0.85)) drop-shadow(0 0 60px rgba(var(--huu-rgb),0.45));
       opacity: 1;
     }
     50% {
-      text-shadow: 0 0 0 rgba(0,0,0,0);
-      color: #000;
+      filter: drop-shadow(0 0 0 rgba(0,0,0,0));
       opacity: 0;
     }
   }
@@ -82,12 +82,12 @@
     0%, 18%, 100% {
       box-shadow: none;
       background: transparent;
-      border-color: #dcdc00;
+      border-color: var(--huu-dim);
     }
     2%, 16% {
-      box-shadow: 0 0 22px rgba(255,255,0,0.7), 0 0 55px rgba(255,255,0,0.35), inset 0 0 10px rgba(255,255,0,0.25);
-      background: rgba(255,255,0,0.1);
-      border-color: #ffff00;
+      box-shadow: 0 0 22px rgba(var(--huu-rgb),0.7), 0 0 55px rgba(var(--huu-rgb),0.35), inset 0 0 10px rgba(var(--huu-rgb),0.25);
+      background: rgba(var(--huu-rgb),0.1);
+      border-color: var(--huu);
     }
   }
 
@@ -118,8 +118,8 @@
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 1.5px solid #dcdc00;
-    color: #dcdc00;
+    border: 1.5px solid var(--huu-dim);
+    color: var(--huu-dim);
     cursor: pointer;
     text-decoration: none;
     font-family: 'JetBrains Mono', monospace;
@@ -132,26 +132,73 @@
     transition: background 0.3s ease, box-shadow 0.4s ease, transform 0.3s ease, color 0.3s ease;
     position: relative;
     flex-shrink: 0;
-    overflow: hidden;
+  }
+
+  /* Label bubble ("MOBILE APPS", ...) — appears on hover / focus */
+  .circle-btn[data-label]::after {
+    content: attr(data-label);
+    position: absolute;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--huu);
+    color: #0F1218;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(var(--huu-rgb),0.8), 0 0 46px rgba(var(--huu-rgb),0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    transform: scale(0.85);
+    z-index: 20;
+  }
+  /* Bubble sits in free space next to its button, never over another one */
+  .circle-btn[data-pos="top"]::after       { bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) scale(0.85); }
+  .circle-btn[data-pos="left-up"]::after   { bottom: 78%; right: 78%; transform-origin: bottom right; }
+  .circle-btn[data-pos="right-up"]::after  { bottom: 78%; left: 78%;  transform-origin: bottom left; }
+  .circle-btn[data-pos="left-down"]::after { top: calc(100% + 2px); right: 96%; transform-origin: top right; }
+  .circle-btn[data-pos="right"]::after     { top: 50%; left: calc(100% + 12px); transform: translateY(-50%) scale(0.85); transform-origin: left center; }
+
+  .circle-btn[data-label]:hover::after,
+  .circle-btn[data-label]:focus-visible::after,
+  .circle-btn[data-label].show-label::after { opacity: 1; transform: scale(1); }
+  .circle-btn[data-pos="top"]:hover::after,
+  .circle-btn[data-pos="top"]:focus-visible::after,
+  .circle-btn[data-pos="top"].show-label::after { transform: translateX(-50%) scale(1); }
+  .circle-btn[data-pos="right"]:hover::after,
+  .circle-btn[data-pos="right"]:focus-visible::after,
+  .circle-btn[data-pos="right"].show-label::after { transform: translateY(-50%) scale(1); }
+
+  /* Phones: the label appears centred above the button cluster */
+  @media (hover: none) {
+    .button-row .circle-btn { position: static; }
+    .button-row .circle-btn:hover, .button-row .circle-btn:active { transform: none; }
+    .button-row .circle-btn[data-label]::after {
+      top: -56px; bottom: auto; left: 50%; right: auto;
+      transform: translateX(-50%) scale(0.85); transform-origin: center;
+    }
+    .button-row .circle-btn[data-label].show-label::after { transform: translateX(-50%) scale(1); }
   }
   .circle-btn svg {
     width: 22px;
     height: 22px;
-    stroke: #dcdc00;
+    stroke: var(--huu-dim);
     stroke-width: 2;
     fill: none;
     transition: stroke 0.3s;
   }
   .circle-btn:hover,
   .circle-btn:focus-visible {
-    background: rgba(255,255,0,0.08);
-    box-shadow: 0 0 24px rgba(255,255,0,0.55), 0 0 60px rgba(255,255,0,0.25), inset 0 0 10px rgba(255,255,0,0.2);
+    background: rgba(var(--huu-rgb),0.08);
+    box-shadow: 0 0 24px rgba(var(--huu-rgb),0.55), 0 0 60px rgba(var(--huu-rgb),0.25), inset 0 0 10px rgba(var(--huu-rgb),0.2);
     transform: scale(1.08);
     outline: none;
   }
   .circle-btn:active {
-    background: rgba(255,255,0,0.18);
-    box-shadow: 0 0 36px rgba(255,255,0,0.85), 0 0 90px rgba(255,255,0,0.45), inset 0 0 14px rgba(255,255,0,0.35);
+    background: rgba(var(--huu-rgb),0.18);
+    box-shadow: 0 0 36px rgba(var(--huu-rgb),0.85), 0 0 90px rgba(var(--huu-rgb),0.45), inset 0 0 14px rgba(var(--huu-rgb),0.35);
     transform: scale(1.04);
   }
 
@@ -176,7 +223,7 @@
   }
   .circle-btn.placeholder {
     border-style: dashed;
-    border-color: rgba(220,220,0,0.45);
+    border-color: rgba(var(--huu-rgb),0.45);
     cursor: default;
     pointer-events: none;
   }
@@ -210,7 +257,7 @@
     right: 24px;
     width: 56px;
     height: 130px;
-    background: linear-gradient(90deg, #ffff00 0%, #ffff66 60%, rgba(255,255,0,0.6) 100%);
+    background: linear-gradient(90deg, var(--huu) 0%, #F7CE7A 60%, rgba(var(--huu-rgb),0.6) 100%);
     opacity: 0;
     pointer-events: none;
     z-index: 0;
@@ -233,35 +280,35 @@
     width: 56px;
     height: 130px;
     background-color: #0a0a0a;
-    border: 1.5px solid #5a5a00;
+    border: 1.5px solid #5a4214;
     border-radius: 2px;
     cursor: pointer;
     transform-origin: right center;
     transform: perspective(600px) rotateY(0deg);
-    box-shadow: 0 0 6px rgba(255,255,0,0.12), inset 0 0 4px rgba(255,255,0,0.05);
+    box-shadow: 0 0 6px rgba(var(--huu-rgb),0.12), inset 0 0 4px rgba(var(--huu-rgb),0.05);
     transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.6s ease;
   }
   .door:hover {
-    border-color: #c8c800;
-    box-shadow: 0 0 18px rgba(255,255,0,0.45), 0 0 50px rgba(255,255,0,0.2), inset 0 0 8px rgba(255,255,0,0.15);
+    border-color: #C98F30;
+    box-shadow: 0 0 18px rgba(var(--huu-rgb),0.45), 0 0 50px rgba(var(--huu-rgb),0.2), inset 0 0 8px rgba(var(--huu-rgb),0.15);
   }
   /* Стадия charging — каждый клик усиливает свечение (4 нарастающих стадии) */
-  .door.charge-1 { border-color: #b8b800; box-shadow: 0 0 10px rgba(255,255,0,0.30), 0 0 18px rgba(255,255,0,0.10), inset 0 0 4px rgba(255,255,0,0.10); }
-  .door.charge-2 { border-color: #cccc00; box-shadow: 0 0 18px rgba(255,255,0,0.45), 0 0 32px rgba(255,255,0,0.18), inset 0 0 7px rgba(255,255,0,0.15); }
-  .door.charge-3 { border-color: #e6e600; box-shadow: 0 0 30px rgba(255,255,0,0.65), 0 0 55px rgba(255,255,0,0.28), inset 0 0 12px rgba(255,255,0,0.22); }
-  .door.charge-4 { border-color: #ffff44; box-shadow: 0 0 44px rgba(255,255,0,0.85), 0 0 80px rgba(255,255,0,0.40), inset 0 0 18px rgba(255,255,0,0.32); }
+  .door.charge-1 { border-color: #A97A2A; box-shadow: 0 0 10px rgba(var(--huu-rgb),0.30), 0 0 18px rgba(var(--huu-rgb),0.10), inset 0 0 4px rgba(var(--huu-rgb),0.10); }
+  .door.charge-2 { border-color: #C98F30; box-shadow: 0 0 18px rgba(var(--huu-rgb),0.45), 0 0 32px rgba(var(--huu-rgb),0.18), inset 0 0 7px rgba(var(--huu-rgb),0.15); }
+  .door.charge-3 { border-color: #E0A537; box-shadow: 0 0 30px rgba(var(--huu-rgb),0.65), 0 0 55px rgba(var(--huu-rgb),0.28), inset 0 0 12px rgba(var(--huu-rgb),0.22); }
+  .door.charge-4 { border-color: #F5C25A; box-shadow: 0 0 44px rgba(var(--huu-rgb),0.85), 0 0 80px rgba(var(--huu-rgb),0.40), inset 0 0 18px rgba(var(--huu-rgb),0.32); }
 
   /* Клик-вспышка (при каждом нажатии) */
   .door.click-pulse {
-    box-shadow: 0 0 50px rgba(255,255,0,0.95), 0 0 110px rgba(255,255,0,0.5), inset 0 0 22px rgba(255,255,0,0.5);
-    border-color: #ffffaa;
+    box-shadow: 0 0 50px rgba(var(--huu-rgb),0.95), 0 0 110px rgba(var(--huu-rgb),0.5), inset 0 0 22px rgba(var(--huu-rgb),0.5);
+    border-color: #FBE3B0;
   }
 
   /* Дверь приоткрывается «внутрь» (распахивается от правого края в глубину) */
   .door.opened {
     transform: perspective(600px) rotateY(-72deg);
-    border-color: #ffff00;
-    box-shadow: -25px 0 60px rgba(255,255,0,0.9), 0 0 120px rgba(255,255,0,0.5), inset 0 0 30px rgba(255,255,0,0.6);
+    border-color: var(--huu);
+    box-shadow: -25px 0 60px rgba(var(--huu-rgb),0.9), 0 0 120px rgba(var(--huu-rgb),0.5), inset 0 0 30px rgba(var(--huu-rgb),0.6);
     transition: transform 1.2s ease-in-out, box-shadow 1.2s ease-in-out, border-color 1.2s ease-in-out;
   }
   .door.opened::after {
@@ -271,7 +318,7 @@
     top: 0;
     width: 14px;
     height: 100%;
-    background: linear-gradient(90deg, rgba(255,255,0,1) 0%, rgba(255,255,0,0.2) 100%);
+    background: linear-gradient(90deg, rgba(var(--huu-rgb),1) 0%, rgba(var(--huu-rgb),0.2) 100%);
     filter: blur(4px);
   }
 
@@ -301,12 +348,14 @@
 
 <div class="door-light"></div>
 <div class="door"></div>
-<div class="center-text">HUU</div>
+<div class="center-text">
+  <svg class="huu-logo" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 687 243" role="img" aria-label="HUU."><path fill="#F2B33D" d="M0,0 H43.5 V96 H128.5 V0 H172 V230 H128.5 V135 H43.5 V230 H0 Z M202,0 V157 A90.0 77 0 0 0 382,157 V0 H338.5 V157 A46.5 40 0 0 1 245.5,157 V0 Z M410,0 V157 A90.0 77 0 0 0 590,157 V0 H546.5 V157 A46.5 40 0 0 1 453.5,157 V0 Z"/><circle fill="#F3F0E8" cx="647.5" cy="203.5" r="31"/></svg>
+</div>
 
 <!-- Кнопки между HUU и email -->
 <nav class="button-row" aria-label="Primary">
   <div class="row">
-    <a class="circle-btn blink-1" href="https://google.com" target="_blank" rel="noopener" title="Search">
+    <a class="circle-btn blink-1" href="https://google.com" target="_blank" rel="noopener" data-label="SEARCH" data-pos="top" aria-label="Search">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="6.5"/>
         <line x1="15.6" y1="15.6" x2="20" y2="20"/>
@@ -314,20 +363,20 @@
     </a>
   </div>
   <div class="row">
-    <a class="circle-btn blink-2" href="/apps/" title="Mobile Apps">
+    <a class="circle-btn blink-2" href="/apps/" data-label="MOBILE APPS" data-pos="left-up" aria-label="Mobile Apps">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="6" y="2.5" width="12" height="19" rx="2.5" ry="2.5"/>
         <line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/>
       </svg>
     </a>
-    <a class="circle-btn blink-3" href="/webapps/" title="Web Apps">
+    <a class="circle-btn blink-3" href="/webapps/" data-label="WEB APPS" data-pos="left-down" aria-label="Web Apps">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <ellipse cx="12" cy="12" rx="4" ry="9"/>
         <line x1="3" y1="12" x2="21" y2="12"/>
       </svg>
     </a>
-    <a class="circle-btn blink-4" href="https://buymeacoffee.com/hugouberger" title="Support" target="_blank" rel="noopener">
+    <a class="circle-btn blink-4" href="https://buymeacoffee.com/hugouberger" data-label="SUPPORT ME" data-pos="right-up" aria-label="Support" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/>
         <path d="M17 11h2a2.5 2.5 0 0 1 0 5h-2"/>
@@ -337,7 +386,7 @@
   </div>
 </nav>
 
-<button class="circle-btn envelope blink-5" type="button" onclick="openMail()" title="Contact" aria-label="Contact">
+<button class="circle-btn envelope blink-5" type="button" onclick="openMail()" data-label="CONTACT" data-pos="right" aria-label="Contact">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <rect x="2" y="4" width="20" height="16" rx="1" ry="1"/>
     <polyline points="2,4 12,13 22,4"/>
@@ -381,6 +430,21 @@ function handleDoorClick() {
 }
 
 door.addEventListener('click', handleDoorClick);
+
+// Touch screens have no hover: the first tap shows the label, the second opens.
+if (window.matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.circle-btn[data-label]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      if (!btn.classList.contains('show-label')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.querySelectorAll('.show-label').forEach(b => b.classList.remove('show-label'));
+        btn.classList.add('show-label');
+        setTimeout(() => btn.classList.remove('show-label'), 2500);
+      }
+    }, true);
+  });
+}
 </script>
 
 <!-- Developer info for search engines and reviewers -->
