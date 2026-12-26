@@ -5,6 +5,8 @@
 Локальная папка у Hugo: `C:\Users\marsi\Desktop\HUUDEV\SITES\HU-Site\hugouberger-site`.
 
 ## Как работаем (для Claude Code и Claude Chat)
+
+- **Общий список задач Hugo** (все проекты): Claude Sheet «HUU — задачи» — https://claude.ai/artifact/7tEz6BQEWEoxQYpXcwzqDi. Его ведёт Claude Chat и сверяет со `STATUS.md` всех репо. Claude Code его не видит: закрытую задачу просто отметь в `STATUS.md` (раздел «Сделано»/«Дальше»), Chat перенесёт в список.
 - Этот файл и `STATUS.md` — единый источник правды. Начало сессии — прочитай `STATUS.md`; конец каждой задачи — обнови `STATUS.md` и закоммить вместе с правками.
 - Общение по-русски; commit-сообщения по-английски (conventional commits).
 - Push в `main` = публикация на живой сайт: перед этим показать Hugo результат (скриншоты десктоп/планшет/телефон) и получить «ок».
