@@ -2,6 +2,8 @@
 
 Сайт-хаб бренда HUU: главная «Gate Access Terminal», лендинги приложений `/apps/{navisign,mediup,timespender}`, `/webapps/`, `app-ads.txt` для AdMob. Статический HTML/CSS/JS, GitHub Pages (CNAME `hugouberger.com`), публикация — push в `main` (появляется через 1–2 мин; при проверке — Ctrl+F5).
 
+Локальная папка у Hugo: `C:\Users\marsi\Desktop\HUUDEV\SITES\HU-Site\hugouberger-site`.
+
 ## Как работаем (для Claude Code и Claude Chat)
 - Этот файл и `STATUS.md` — единый источник правды. Начало сессии — прочитай `STATUS.md`; конец каждой задачи — обнови `STATUS.md` и закоммить вместе с правками.
 - Общение по-русски; commit-сообщения по-английски (conventional commits).
